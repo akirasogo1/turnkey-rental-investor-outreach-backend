@@ -1,0 +1,93 @@
+{
+  "name": "capture-outreach-disposition",
+  "description": "Persist the final outcome of a live outreach call so the backend can update Attio lead status, call activity, and next steps.",
+  "type": "webhook",
+  "api_schema": {
+    "url": "<BACKEND_BASE_URL>/api/tools/capture-outreach-disposition",
+    "method": "POST",
+    "request_body_schema": {
+      "type": "object",
+      "description": "Final call disposition data for a turnkey rental investor lead.",
+      "required": [
+        "leadId",
+        "conversationId",
+        "outcome",
+        "qualificationStatus",
+        "summary"
+      ],
+      "properties": {
+        "leadId": {
+          "type": "string",
+          "description": "CRM lead identifier, for example TR-1001."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "ElevenLabs conversation identifier, usually {{system__conversation_id}}."
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "human_followup",
+            "nurture",
+            "not_qualified",
+            "wrong_number",
+            "do_not_call"
+          ],
+          "description": "Primary outcome of the conversation."
+        },
+        "qualificationStatus": {
+          "type": "string",
+          "enum": [
+            "qualified",
+            "borderline",
+            "not_qualified",
+            "suppressed"
+          ],
+          "description": "The lead's qualification classification."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short summary a human owner can scan quickly."
+        },
+        "budgetBand": {
+          "type": "string",
+          "description": "Budget or capital range discussed on the call."
+        },
+        "timeline": {
+          "type": "string",
+          "description": "Lead's stated purchase timeline."
+        },
+        "targetMarkets": {
+          "type": "string",
+          "description": "Markets the lead is considering."
+        },
+        "bookedStrategyCall": {
+          "type": "boolean",
+          "description": "Whether a strategy call was booked."
+        },
+        "followupRequested": {
+          "type": "boolean",
+          "description": "Whether a human follow-up was requested or created."
+        },
+        "doNotCall": {
+          "type": "boolean",
+          "description": "Whether the lead asked to stop future outreach."
+        }
+      }
+    },
+    "request_headers": {
+      "Content-Type": "application/json",
+      "X-Backend-Shared-Secret": "{{secret__backend_tool_shared_secret}}"
+    }
+  },
+  "response_timeout_secs": 30,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {
+      "leadId": "TR-1001",
+      "secret__backend_tool_shared_secret": "<BACKEND_TOOL_SHARED_SECRET>"
+    }
+  },
+  "assignments": [],
+  "disable_interruptions": false,
+  "force_pre_tool_speech": false
+}

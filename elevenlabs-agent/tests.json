@@ -1,0 +1,44 @@
+{
+    "tests": [
+        {
+            "config": "test_configs/smoke-test.json",
+            "type": "basic-llm",
+            "id": "test_0601kpby3w24fg08q928g4r21395"
+        },
+        {
+            "config": "test_configs/booked-consultation.json",
+            "type": "basic-llm",
+            "id": "test_0001kpby8871effr9fewxgyqevkk"
+        },
+        {
+            "config": "test_configs/callback-requested.json",
+            "type": "basic-llm",
+            "id": "test_1701kpby8phmfkrbvvwg6qrgma2p"
+        },
+        {
+            "config": "test_configs/human-follow-up.json",
+            "type": "basic-llm",
+            "id": "test_7301kpby8qvafnfrh1czrxsds5t9"
+        },
+        {
+            "config": "test_configs/do-not-call.json",
+            "type": "basic-llm",
+            "id": "test_2601kpby8sajek5r0bcenv3wand5"
+        },
+        {
+            "config": "test_configs/wrong-number.json",
+            "type": "basic-llm",
+            "id": "test_7101kpby8tjqf2wa6yyzjpa246ea"
+        },
+        {
+            "config": "test_configs/low-budget.json",
+            "type": "basic-llm",
+            "id": "test_3201kpby8vthfb4bwarxptb3c41m"
+        },
+        {
+            "config": "test_configs/voicemail-no-answer.json",
+            "type": "basic-llm",
+            "id": "test_9301kpby8x6nf2cawcjaeh4tzy4k"
+        }
+    ]
+}

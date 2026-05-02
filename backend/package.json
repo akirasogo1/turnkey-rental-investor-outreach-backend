@@ -1,0 +1,29 @@
+{
+  "name": "turnkey-rental-agent-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --import tsx src/index.ts",
+    "dev:watch": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify": "node ./scripts/verify-backend.mjs",
+    "smoke:tools": "node ./scripts/smoke-test-tools.mjs",
+    "tunnel": "node ./scripts/start-cloudflare-tunnel.mjs",
+    "sync:elevenlabs-tools": "node ./scripts/configure-elevenlabs-backend-tools.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.6.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

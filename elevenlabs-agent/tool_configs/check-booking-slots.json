@@ -1,0 +1,61 @@
+{
+  "name": "check-booking-slots",
+  "description": "Fetch up to two advisor booking slots in the lead's timezone after the lead agrees to a strategy call.",
+  "type": "webhook",
+  "api_schema": {
+    "url": "<BACKEND_BASE_URL>/api/tools/check-booking-slots",
+    "method": "POST",
+    "request_body_schema": {
+      "type": "object",
+      "description": "Ask the backend for available strategy call slots.",
+      "required": [
+        "leadId",
+        "timezone"
+      ],
+      "properties": {
+        "leadId": {
+          "type": "string",
+          "description": "CRM lead identifier."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "Lead timezone used for spoken slot formatting."
+        },
+        "preferredWindow": {
+          "type": "string",
+          "description": "Any timing preference the lead mentioned, like evenings or next week."
+        },
+        "owner": {
+          "type": "string",
+          "description": "Assigned advisor or rep owner."
+        },
+        "email": {
+          "type": "string",
+          "description": "Lead email if already known."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Lead phone number for reconciliation."
+        }
+      }
+    },
+    "request_headers": {
+      "Content-Type": "application/json",
+      "X-Backend-Shared-Secret": "{{secret__backend_tool_shared_secret}}"
+    }
+  },
+  "response_timeout_secs": 30,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {
+      "leadId": "TR-1001",
+      "timezone": "America/Los_Angeles",
+      "owner": "Avery Cole",
+      "email": "lead@example.com",
+      "phoneNumber": "+1-555-0100",
+      "secret__backend_tool_shared_secret": "<BACKEND_TOOL_SHARED_SECRET>"
+    }
+  },
+  "assignments": [],
+  "disable_interruptions": false,
+  "force_pre_tool_speech": true
+}

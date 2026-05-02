@@ -1,0 +1,80 @@
+{
+  "name": "create-human-followup",
+  "description": "Create a callback or owner task when a human should take over instead of the AI finishing the sales motion.",
+  "type": "webhook",
+  "api_schema": {
+    "url": "<BACKEND_BASE_URL>/api/tools/create-human-followup",
+    "method": "POST",
+    "request_body_schema": {
+      "type": "object",
+      "description": "Request a human callback or manual follow-up task.",
+      "required": [
+        "leadId",
+        "conversationId",
+        "reason",
+        "summary"
+      ],
+      "properties": {
+        "leadId": {
+          "type": "string",
+          "description": "CRM lead identifier."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Current ElevenLabs conversation id, usually {{system__conversation_id}}."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why a human follow-up is needed."
+        },
+        "urgency": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "How urgently the owner should respond."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Tight summary with context, objection, and next best action."
+        },
+        "preferredWindow": {
+          "type": "string",
+          "description": "Callback window if the lead shared one."
+        },
+        "owner": {
+          "type": "string",
+          "description": "Advisor or owner who should receive the task."
+        },
+        "email": {
+          "type": "string",
+          "description": "Lead email address."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Lead phone number."
+        }
+      }
+    },
+    "request_headers": {
+      "Content-Type": "application/json",
+      "X-Backend-Shared-Secret": "{{secret__backend_tool_shared_secret}}"
+    }
+  },
+  "response_timeout_secs": 30,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {
+      "leadId": "TR-1001",
+      "conversationId": "conv_demo",
+      "owner": "Avery Cole",
+      "email": "lead@example.com",
+      "phoneNumber": "+1-555-0100",
+      "secret__backend_tool_shared_secret": "<BACKEND_TOOL_SHARED_SECRET>"
+    }
+  },
+  "assignments": [],
+  "disable_interruptions": false,
+  "force_pre_tool_speech": true
+}

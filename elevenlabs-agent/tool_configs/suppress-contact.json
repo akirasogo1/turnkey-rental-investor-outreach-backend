@@ -1,0 +1,61 @@
+{
+  "name": "suppress-contact",
+  "description": "Immediately suppress a lead from future outreach for compliance or data quality reasons.",
+  "type": "webhook",
+  "api_schema": {
+    "url": "<BACKEND_BASE_URL>/api/tools/suppress-contact",
+    "method": "POST",
+    "request_body_schema": {
+      "type": "object",
+      "description": "Suppress a record for do-not-call, wrong number, or disputed consent.",
+      "required": [
+        "leadId",
+        "conversationId",
+        "suppressReason"
+      ],
+      "properties": {
+        "leadId": {
+          "type": "string",
+          "description": "CRM lead identifier."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Current ElevenLabs conversation id, usually {{system__conversation_id}}."
+        },
+        "suppressReason": {
+          "type": "string",
+          "enum": [
+            "do_not_call",
+            "wrong_number",
+            "no_consent"
+          ],
+          "description": "Why the record should be suppressed."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short note explaining the suppression event."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Phone number to suppress or review."
+        }
+      }
+    },
+    "request_headers": {
+      "Content-Type": "application/json",
+      "X-Backend-Shared-Secret": "{{secret__backend_tool_shared_secret}}"
+    }
+  },
+  "response_timeout_secs": 30,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {
+      "leadId": "TR-1001",
+      "conversationId": "conv_demo",
+      "phoneNumber": "+1-555-0100",
+      "secret__backend_tool_shared_secret": "<BACKEND_TOOL_SHARED_SECRET>"
+    }
+  },
+  "assignments": [],
+  "disable_interruptions": false,
+  "force_pre_tool_speech": false
+}

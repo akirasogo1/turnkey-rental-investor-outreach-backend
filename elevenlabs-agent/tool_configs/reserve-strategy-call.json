@@ -1,0 +1,74 @@
+{
+  "name": "reserve-strategy-call",
+  "description": "Reserve a confirmed strategy call slot once the lead picks a time and basic contact details are confirmed.",
+  "type": "webhook",
+  "api_schema": {
+    "url": "<BACKEND_BASE_URL>/api/tools/reserve-strategy-call",
+    "method": "POST",
+    "request_body_schema": {
+      "type": "object",
+      "description": "Book a strategy call and create the meeting record.",
+      "required": [
+        "leadId",
+        "slotStartIso",
+        "slotToken",
+        "conversationId",
+        "timezone"
+      ],
+      "properties": {
+        "leadId": {
+          "type": "string",
+          "description": "CRM lead identifier."
+        },
+        "slotStartIso": {
+          "type": "string",
+          "description": "Chosen slot in ISO format."
+        },
+        "slotToken": {
+          "type": "string",
+          "description": "Opaque slot token returned by check-booking-slots for the selected slot."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Current ElevenLabs conversation id, usually {{system__conversation_id}}."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "Lead timezone used to confirm the slot."
+        },
+        "owner": {
+          "type": "string",
+          "description": "Assigned advisor or owner."
+        },
+        "email": {
+          "type": "string",
+          "description": "Lead email used for confirmation."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Lead phone number."
+        }
+      }
+    },
+    "request_headers": {
+      "Content-Type": "application/json",
+      "X-Backend-Shared-Secret": "{{secret__backend_tool_shared_secret}}"
+    }
+  },
+  "response_timeout_secs": 30,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {
+      "leadId": "TR-1001",
+      "slotToken": "slot:TR-1001:2026-04-20T16:00:00.000Z",
+      "conversationId": "conv_demo",
+      "timezone": "America/Los_Angeles",
+      "owner": "Avery Cole",
+      "email": "lead@example.com",
+      "phoneNumber": "+1-555-0100",
+      "secret__backend_tool_shared_secret": "<BACKEND_TOOL_SHARED_SECRET>"
+    }
+  },
+  "assignments": [],
+  "disable_interruptions": false,
+  "force_pre_tool_speech": true
+}

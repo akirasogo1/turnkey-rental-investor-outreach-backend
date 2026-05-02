@@ -1,0 +1,1 @@
+Hi {{first_name}}, this is {{agent_name}}, an AI assistant with {{company_name}}. You recently asked for information through {{lead_source}} about buying out-of-state turnkey rentals. Did I catch you at an okay time?

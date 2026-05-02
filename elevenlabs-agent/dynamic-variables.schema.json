@@ -1,0 +1,119 @@
+{
+  "type": "object",
+  "description": "Runtime variables passed from Attio and the Node backend into the ElevenLabs outreach agent.",
+  "required": [
+    "company_name",
+    "agent_name",
+    "advisor_name",
+    "lead_id",
+    "first_name",
+    "lead_source",
+    "timezone"
+  ],
+  "properties": {
+    "company_name": {
+      "type": "string",
+      "default": "Atlas Turnkey Advisors"
+    },
+    "agent_name": {
+      "type": "string",
+      "default": "Mia"
+    },
+    "advisor_name": {
+      "type": "string",
+      "default": "Avery Cole"
+    },
+    "lead_id": {
+      "type": "string",
+      "default": "TR-1001"
+    },
+    "first_name": {
+      "type": "string",
+      "default": "Maya"
+    },
+    "last_name": {
+      "type": "string",
+      "default": "Chen"
+    },
+    "lead_source": {
+      "type": "string",
+      "default": "ROI guide download"
+    },
+    "opt_in_timestamp": {
+      "type": "string",
+      "default": "2026-04-08T18:02:00-07:00"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "America/Los_Angeles"
+    },
+    "current_city": {
+      "type": "string",
+      "default": "San Francisco"
+    },
+    "current_state": {
+      "type": "string",
+      "default": "CA"
+    },
+    "job_title": {
+      "type": "string",
+      "default": "Senior Product Manager"
+    },
+    "household_income_band": {
+      "type": "string",
+      "default": "250k-349k"
+    },
+    "liquid_capital_band": {
+      "type": "string",
+      "default": "100k-149k"
+    },
+    "investment_experience": {
+      "type": "string",
+      "default": "None"
+    },
+    "target_markets": {
+      "type": "string",
+      "default": "Indianapolis; Kansas City"
+    },
+    "property_type": {
+      "type": "string",
+      "default": "Single-family rental"
+    },
+    "timeline": {
+      "type": "string",
+      "default": "30-60 days"
+    },
+    "interest_level": {
+      "type": "string",
+      "default": "high"
+    },
+    "owner": {
+      "type": "string",
+      "default": "Avery Cole"
+    },
+    "next_call_window_local": {
+      "type": "string",
+      "default": "Weekdays 6:00-8:30 PM PT"
+    },
+    "notes": {
+      "type": "string",
+      "default": "Downloaded Bay Area to Midwest cash-flow guide and requested a strategy call."
+    },
+    "phone_number": {
+      "type": "string",
+      "default": "+1-555-0100"
+    },
+    "email": {
+      "type": "string",
+      "default": "lead@example.com"
+    },
+    "booking_timezone": {
+      "type": "string",
+      "default": "America/Los_Angeles"
+    },
+    "secret__backend_tool_shared_secret": {
+      "type": "string",
+      "description": "Backend shared secret injected by ElevenLabs dynamic variables."
+    }
+  }
+}

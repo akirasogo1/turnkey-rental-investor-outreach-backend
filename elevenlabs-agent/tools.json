@@ -1,0 +1,29 @@
+{
+    "tools": [
+        {
+            "type": "webhook",
+            "config": "tool_configs/capture-outreach-disposition.json",
+            "id": "tool_0501kpby6fthe2ba1ym6hezn1edt"
+        },
+        {
+            "type": "webhook",
+            "config": "tool_configs/check-booking-slots.json",
+            "id": "tool_7301kpby8sedfjbajxchevycf37v"
+        },
+        {
+            "type": "webhook",
+            "config": "tool_configs/create-human-followup.json",
+            "id": "tool_4901kpby8sm4fj5t7mjt1v2kyd0c"
+        },
+        {
+            "type": "webhook",
+            "config": "tool_configs/reserve-strategy-call.json",
+            "id": "tool_6101kpby8sfeefhv7mxsxvbjgbrp"
+        },
+        {
+            "type": "webhook",
+            "config": "tool_configs/suppress-contact.json",
+            "id": "tool_1001kpby8sp3fnbr9cqq860ecgt6"
+        }
+    ]
+}

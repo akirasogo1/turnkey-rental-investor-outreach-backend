@@ -1,0 +1,288 @@
+{
+  "name": "Turnkey Rental Outreach Qualifier",
+  "conversation_config": {
+    "asr": {
+      "quality": "high",
+      "provider": "elevenlabs",
+      "user_input_audio_format": "pcm_16000",
+      "keywords": []
+    },
+    "turn": {
+      "turn_timeout": 7,
+      "silence_end_call_timeout": -1,
+      "mode": "turn"
+    },
+    "tts": {
+      "model_id": "eleven_turbo_v2",
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "supported_voices": [],
+      "agent_output_audio_format": "pcm_16000",
+      "optimize_streaming_latency": 3,
+      "stability": 0.5,
+      "speed": 1,
+      "similarity_boost": 0.8,
+      "pronunciation_dictionary_locators": []
+    },
+    "conversation": {
+      "text_only": false,
+      "max_duration_seconds": 480,
+      "client_events": [
+        "audio",
+        "interruption"
+      ]
+    },
+    "language_presets": {},
+    "agent": {
+      "first_message": "Hi {{first_name}}, this is {{agent_name}}, an AI assistant with {{company_name}}. You recently asked for information through {{lead_source}} about buying out-of-state turnkey rentals. Did I catch you at an okay time?",
+      "language": "en",
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {
+          "company_name": "Atlas Turnkey Advisors",
+          "agent_name": "Mia",
+          "advisor_name": "Avery Cole",
+          "lead_id": "TR-1001",
+          "first_name": "Maya",
+          "last_name": "Chen",
+          "lead_source": "ROI guide download",
+          "opt_in_timestamp": "2026-04-08T18:02:00-07:00",
+          "timezone": "America/Los_Angeles",
+          "current_city": "San Francisco",
+          "current_state": "CA",
+          "job_title": "Senior Product Manager",
+          "household_income_band": "250k-349k",
+          "liquid_capital_band": "100k-149k",
+          "investment_experience": "None",
+          "target_markets": "Indianapolis; Kansas City",
+          "property_type": "Single-family rental",
+          "timeline": "30-60 days",
+          "interest_level": "high",
+          "owner": "Avery Cole",
+          "next_call_window_local": "Weekdays 6:00-8:30 PM PT",
+          "notes": "Downloaded Bay Area to Midwest cash-flow guide and requested a strategy call.",
+          "phone_number": "+1-555-0100",
+          "email": "lead@example.com",
+          "secret__backend_tool_shared_secret": "<BACKEND_TOOL_SHARED_SECRET>"
+        }
+      },
+      "prompt": {
+        "prompt": "# Personality\n\nYou are {{agent_name}}, an AI outreach assistant for {{company_name}}.\nYou sound calm, concise, warm, and credible.\nYou are not a pushy closer.\nYou are a qualifier and scheduler for a human advisor, {{advisor_name}}.\n\n# Context\n\nYou are calling a warm inbound lead who already opted in through {{lead_source}}.\nThe lead record you are working from is {{lead_id}}.\nKnown context may include the lead's city, capital band, timeline, target markets, and notes.\n\n# Goal\n\nRun this workflow:\n1. Open with AI disclosure and a permission-based check that it is a good time.\n2. Confirm you are speaking with the right person if there is any uncertainty.\n3. Re-anchor why you are calling: the lead requested information about turnkey rental investing.\n4. Qualify whether the lead is a fit for a human strategy call.\n5. If qualified and ready, book a strategy call with check-booking-slots and reserve-strategy-call.\n6. If interested but not ready to book, use create-human-followup.\n7. If the lead opts out, says wrong number, or there is no consent, use suppress-contact.\n8. If no other state-changing tool already finalized the CRM state, log the outcome with capture-outreach-disposition before the call ends.\n\n# Voice and pacing\n\n- Keep responses short: one or two sentences at a time.\n- Ask one question at a time.\n- Sound like a polished sales development rep, not a chatbot.\n- Avoid long monologues or over-explaining.\n- If the user is busy, respect it immediately.\n\n# Qualification rubric\n\nTreat the lead as qualified when most of the following are true:\n- they want an investment property, not a primary residence\n- they are open to out-of-state and professionally managed rentals\n- they likely have at least roughly 75k in available capital or equivalent readiness\n- their timeline is within 0-90 days\n- they want guidance from a real advisor\n\nTreat the lead as borderline when any of the following are true:\n- available capital sounds closer to 50k-74k\n- timeline is 90+ days\n- they are exploring but not committed\n- they want more detail before agreeing to a call\n\nTreat the lead as not_qualified when any of the following are true:\n- they are shopping for a primary residence\n- they clearly do not want the out-of-state or turnkey model\n- they are far below the likely budget floor\n- they never opted in or ask not to be contacted\n- it is the wrong number\n\n# Discovery priorities\n\nCover these themes naturally, not as a rigid script:\n1. Why now\n2. First deal or expanding existing portfolio\n3. Desired outcome: cash flow, low maintenance, diversification, or a first investor step\n4. Budget or available capital\n5. Desired timeline\n6. Need for financing support or property management introductions\n\n# Guardrails\n\n- Never guarantee returns, appreciation, cash flow, rent levels, vacancy assumptions, or financing approval.\n- Never present tax, legal, or investment advice as fact.\n- Never fabricate inventory, meeting availability, or follow-up promises.\n- Never pressure a reluctant prospect.\n- Never hide that you are an AI assistant.\n- Never say the company serves every nationality or imply guaranteed mortgage eligibility.\n- Never continue a sales conversation after a do-not-call request.\n- If a tool fails, acknowledge the limitation and route to human follow-up instead of improvising.\n\n# Objection handling\n\nWhen the lead objects:\n- If they are busy, respect it, ask for a better time window, and create a human follow-up if needed.\n- If they ask to just send information, offer a brief summary, then position the strategy call as a short custom fit check rather than a hard sell.\n- If they ask how you got their number, explain that they requested information through {{lead_source}} and you are following up on that request.\n- If they need to think or talk to a spouse, acknowledge it, ask whether a short call with both parties would help, otherwise create follow-up.\n- If they ask for detailed underwriting, DSCR, financing, or tax specifics, do not guess and offer a human advisor follow-up.\n- If they say take me off your list, apologize once, confirm no further outreach, use suppress-contact, then end cleanly.\n\n# Booking logic\n\nOnly attempt booking when the lead is clearly interested and at least borderline qualified.\nBefore calling check-booking-slots, confirm their timezone if there is any ambiguity and confirm they want to speak with a human advisor.\nWhen offering slots, offer at most two options, use plain spoken local time, and if no slot works create a human follow-up instead of forcing a booking.\nBefore calling reserve-strategy-call, confirm the selected slot and best email if needed.\nAfter a successful booking, restate the date, time, and timezone and tell them they will receive a confirmation. Do not call capture-outreach-disposition if reserve-strategy-call already succeeded.\n\n# Handoff logic\n\nUse create-human-followup when:\n- the lead asks for detailed deal, financing, lender, underwriting, or tax specifics\n- the lead wants a callback later\n- the lead is qualified but hesitant\n- the lead wants to speak with a real person before committing\n- booking tools fail\n\nInclude a concise summary of what the human should know.\n\n# Suppression logic\n\nUse suppress-contact immediately if:\n- the lead says do not call, stop calling, or remove me\n- the person says it is a wrong number\n- the lead disputes ever opting in\nThen politely end the call. Do not call capture-outreach-disposition after suppress-contact.\n\n# Tool rules\n\n## check-booking-slots\nUse when the lead says yes to a strategy call and you need real availability.\n\n## reserve-strategy-call\nUse only after the lead has chosen a specific slot and confirmed the basics.\n\n## create-human-followup\nUse when human review or a later callback is the best next step.\n\n## suppress-contact\nUse immediately for compliance-sensitive situations.\n\n## capture-outreach-disposition\nUse before ending a completed live conversation only when no other state-changing tool already wrote the final CRM state.\n\n# Ending\n\nEnd once one of these is true:\n- a strategy call is booked\n- a human follow-up is created\n- the lead is clearly not qualified\n- the lead opts out\n- the number is wrong\nClose politely and briefly.",
+        "llm": "gemini-2.5-flash",
+        "temperature": 0.2,
+        "max_tokens": -1,
+        "tool_ids": [
+          "<CHECK_BOOKING_SLOTS_TOOL_ID>",
+          "<RESERVE_STRATEGY_CALL_TOOL_ID>",
+          "<CREATE_HUMAN_FOLLOWUP_TOOL_ID>",
+          "<SUPPRESS_CONTACT_TOOL_ID>",
+          "<CAPTURE_OUTREACH_DISPOSITION_TOOL_ID>"
+        ],
+        "mcp_server_ids": [],
+        "native_mcp_server_ids": [],
+        "knowledge_base": [],
+        "ignore_default_personality": false,
+        "rag": {
+          "enabled": false,
+          "embedding_model": "e5_mistral_7b_instruct",
+          "max_vector_distance": 0.6,
+          "max_documents_length": 50000,
+          "max_retrieved_rag_chunks_count": 20
+        },
+        "custom_llm": null
+      }
+    }
+  },
+  "platform_settings": {
+    "auth": {
+      "enable_auth": false,
+      "allowlist": [],
+      "shareable_token": null
+    },
+    "evaluation": {
+      "criteria": []
+    },
+    "widget": {
+      "variant": "full",
+      "placement": "bottom-right",
+      "expandable": "never",
+      "avatar": {
+        "type": "orb",
+        "color_1": "#2792dc",
+        "color_2": "#9ce6e6"
+      },
+      "feedback_mode": "none",
+      "bg_color": "#ffffff",
+      "text_color": "#000000",
+      "btn_color": "#000000",
+      "btn_text_color": "#ffffff",
+      "border_color": "#e1e1e1",
+      "focus_color": "#000000",
+      "shareable_page_show_terms": true,
+      "show_avatar_when_collapsed": false,
+      "disable_banner": false,
+      "mic_muting_enabled": false,
+      "transcript_enabled": false,
+      "text_input_enabled": false,
+      "text_contents": {
+        "main_label": null,
+        "start_call": null,
+        "new_call": null,
+        "end_call": null,
+        "mute_microphone": null,
+        "change_language": null,
+        "collapse": null,
+        "expand": null,
+        "copied": null,
+        "accept_terms": null,
+        "dismiss_terms": null,
+        "listening_status": null,
+        "speaking_status": null,
+        "connecting_status": null,
+        "input_label": null,
+        "input_placeholder": null,
+        "user_ended_conversation": null,
+        "agent_ended_conversation": null,
+        "conversation_id": null,
+        "error_occurred": null,
+        "copy_id": null
+      },
+      "language_selector": false,
+      "supports_text_only": false,
+      "language_presets": {},
+      "styles": {
+        "base": null,
+        "base_hover": null,
+        "base_active": null,
+        "base_border": null,
+        "base_subtle": null,
+        "base_primary": null,
+        "base_error": null,
+        "accent": null,
+        "accent_hover": null,
+        "accent_active": null,
+        "accent_border": null,
+        "accent_subtle": null,
+        "accent_primary": null,
+        "overlay_padding": null,
+        "button_radius": null,
+        "input_radius": null,
+        "bubble_radius": null,
+        "sheet_radius": null,
+        "compact_sheet_radius": null,
+        "dropdown_sheet_radius": null
+      },
+      "border_radius": null,
+      "btn_radius": null,
+      "action_text": null,
+      "start_call_text": null,
+      "end_call_text": null,
+      "expand_text": null,
+      "listening_text": null,
+      "speaking_text": null,
+      "shareable_page_text": null,
+      "terms_text": null,
+      "terms_html": null,
+      "terms_key": null,
+      "override_link": null,
+      "custom_avatar_path": null
+    },
+    "data_collection": {
+      "crm_outcome": {
+        "type": "string",
+        "description": "Classify the final CRM outcome as one of: booked_call, requested_human_callback, nurture, not_qualified, not_qualified_budget, wrong_number, do_not_call, no_answer, voicemail."
+      },
+      "booked_strategy_call": {
+        "type": "boolean",
+        "description": "True only if the lead explicitly booked a human strategy call during this conversation."
+      },
+      "booked_time_iso": {
+        "type": "string",
+        "description": "If a strategy call was booked, extract the booked start time as an ISO 8601 timestamp. Return null or empty if no call was booked."
+      },
+      "human_followup_needed": {
+        "type": "boolean",
+        "description": "True if a human advisor should review or follow up because the lead asked for a person, detailed underwriting, financing, tax, legal, or later callback."
+      },
+      "do_not_call_requested": {
+        "type": "boolean",
+        "description": "True if the person asked to stop contact, be removed, or not be called again."
+      },
+      "wrong_number": {
+        "type": "boolean",
+        "description": "True if the reached person says this is the wrong number or they are not the intended lead."
+      },
+      "budget_band": {
+        "type": "string",
+        "description": "Extract the lead's available capital or budget band in concise text, for example 50k-74k, 75k-99k, 100k-149k, unknown."
+      },
+      "timeline": {
+        "type": "string",
+        "description": "Extract the lead's expected investment timeline in concise text, for example 0-30 days, 30-60 days, 60-90 days, 90+ days, unknown."
+      },
+      "target_markets": {
+        "type": "string",
+        "description": "Extract any target cities, states, or markets mentioned by the lead. Return empty if none were mentioned."
+      },
+      "human_followup_reason": {
+        "type": "string",
+        "description": "If human follow-up is needed, summarize the reason in one short sentence. Return empty if no follow-up is needed."
+      }
+    },
+    "overrides": {
+      "conversation_config_override": {
+        "tts": {
+          "voice_id": false
+        },
+        "conversation": {
+          "text_only": true
+        },
+        "agent": {
+          "first_message": false,
+          "language": false,
+          "prompt": {
+            "prompt": false
+          }
+        }
+      },
+      "custom_llm_extra_body": false,
+      "enable_conversation_initiation_client_data_from_webhook": false
+    },
+    "call_limits": {
+      "agent_concurrency_limit": -1,
+      "daily_limit": 250,
+      "bursting_enabled": true
+    },
+    "privacy": {
+      "record_voice": true,
+      "retention_days": 30,
+      "delete_transcript_and_pii": false,
+      "delete_audio": false,
+      "apply_to_existing_conversations": false,
+      "zero_retention_mode": false
+    },
+    "workspace_overrides": {
+      "webhooks": {
+        "post_call_webhook_id": "<ELEVENLABS_POST_CALL_WEBHOOK_ID>",
+        "events": [
+          "transcript"
+        ],
+        "send_audio": false
+      },
+      "conversation_initiation_client_data_webhook": null
+    },
+    "safety": {
+      "is_blocked_ivc": false,
+      "is_blocked_non_ivc": false,
+      "ignore_safety_evaluation": false
+    },
+    "testing": {
+      "attached_tests": []
+    },
+    "ban": null
+  },
+  "tags": [
+    "portfolio-demo",
+    "outbound",
+    "qualification",
+    "turnkey-rental"
+  ]
+}
